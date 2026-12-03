@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package getting_started_with_grpc.v1;
+
+import "google/rpc/status.proto";
+
+option go_package = "github.com/minhhoccode111/go-practice/doc-tut/intro-grpc/getting_started_with_grpc/v1";
+
+service OrderService {
+  // unary RPC to place an order for a pizza
+  rpc PlaceOrder(PlaceOrderRequest) returns (PlaceOrderResponse) {}
+
+  // Server streaming RPC to get status updates on a pizza order
+  rpc StreamOrderStatus(StatusRequest) returns (stream StatusResponse) {}
+}
+
+message StatusRequest {
+  string order_id = 1;
+}
+
+message StatusResponse {
+  OrderStatus status = 1;
+}
+
+enum OrderStatus {
+  OrderStatus_UNSPECIFIED = 0;
+  OrderStatus_RECEIVED = 1;
+  OrderStatus_IN_PROGRESS = 2;
+  OrderStatus_COMPLETED = 3;
+  OrderStatus_CANCELLED = 4;
+}
+
+message PlaceOrderRequest {
+  int32 size = 1; // size in inches
+  repeated Topping toppings = 2; // list of toppings
+  string customer_id = 3; // customer identifier
+}
+
+message PlaceOrderResponse {
+  google.rpc.Status status = 1;
+  string order_id = 2;
+}
+
+enum Topping {
+  TOPPING_UNSPECIFIED = 0;
+  TOPPING_PEPPORONI = 1;
+  TOPPING_JALAPENO = 2;
+}
