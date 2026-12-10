@@ -11,23 +11,23 @@ service OrderService {
   rpc PlaceOrder(PlaceOrderRequest) returns (PlaceOrderResponse) {}
 
   // Server streaming RPC to get status updates on a pizza order
-  rpc StreamOrderStatus(StatusRequest) returns (stream StatusResponse) {}
+  rpc StreamOrderStatus(StreamOrderStatusRequest) returns (stream StreamOrderStatusResponse) {}
 }
 
-message StatusRequest {
+message StreamOrderStatusRequest {
   string order_id = 1;
 }
 
-message StatusResponse {
+message StreamOrderStatusResponse {
   OrderStatus status = 1;
 }
 
 enum OrderStatus {
-  OrderStatus_UNSPECIFIED = 0;
-  OrderStatus_RECEIVED = 1;
-  OrderStatus_IN_PROGRESS = 2;
-  OrderStatus_COMPLETED = 3;
-  OrderStatus_CANCELLED = 4;
+  ORDER_STATUS_UNSPECIFIED = 0;
+  ORDER_STATUS_RECEIVED = 1;
+  ORDER_STATUS_IN_PROGRESS = 2;
+  ORDER_STATUS_COMPLETED = 3;
+  ORDER_STATUS_CANCELLED = 4;
 }
 
 message PlaceOrderRequest {
