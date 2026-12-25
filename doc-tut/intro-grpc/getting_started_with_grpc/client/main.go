@@ -30,14 +30,22 @@ func main() {
 	client := pb.NewGreeterServiceClient(conn)
 	ctx, cancel := context.WithTimeout(context.Background(), 1*time.Second)
 	defer cancel()
-	for range 5 {
-		resp, err := client.SayHello(ctx, &pb.SayHelloRequest{Name: name})
-		if err != nil {
-			if st, ok := status.FromError(err); ok {
-				log.Fatalf("SayHello failed: code=%s, message=%s", st.Code(), st.Message())
-			}
-			log.Fatalf("SayHello failed: %v", err)
+
+	resp1, err := client.SayHello(ctx, &pb.SayHelloRequest{Name: name})
+	if err != nil {
+		if st, ok := status.FromError(err); ok {
+			log.Fatalf("SayHello failed: code=%s, message=%s", st.Code(), st.Message())
 		}
-		fmt.Println(resp.GetMessage())
+		log.Fatalf("SayHello failed: %v", err)
 	}
+	fmt.Println(resp1.GetMessage())
+
+	resp2, err := client.SayHelloAgain(ctx, &pb.SayHelloAgainRequest{Name: name})
+	if err != nil {
+		if st, ok := status.FromError(err); ok {
+			log.Fatalf("SayHelloAgain failed: code=%s, message=%s", st.Code(), st.Message())
+		}
+		log.Fatalf("SayHelloAgain failed: %v", err)
+	}
+	fmt.Println(resp2.GetMessage())
 }

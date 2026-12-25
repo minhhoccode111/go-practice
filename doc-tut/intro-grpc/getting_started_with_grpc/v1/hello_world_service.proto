@@ -6,10 +6,19 @@ option go_package = "github.com/minhhoccode111/go-practice/doc-tut/intro-grpc/ge
 
 service GreeterService {
   rpc SayHello(SayHelloRequest) returns (SayHelloResponse) {}
+  rpc SayHelloAgain(SayHelloAgainRequest) returns (SayHelloAgainResponse) {}
+}
+
+message SayHelloAgainRequest {
+  string name = 1;
 }
 
 message SayHelloRequest {
   string name = 1;
+}
+
+message SayHelloAgainResponse {
+  string message = 1;
 }
 
 message SayHelloResponse {

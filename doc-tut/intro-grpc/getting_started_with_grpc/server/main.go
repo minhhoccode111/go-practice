@@ -24,6 +24,13 @@ func (s *greeterServer) SayHello(ctx context.Context, req *pb.SayHelloRequest) (
 	return &pb.SayHelloResponse{Message: "Hello, " + req.GetName() + "!"}, nil
 }
 
+func (s *greeterServer) SayHelloAgain(ctx context.Context, req *pb.SayHelloAgainRequest) (*pb.SayHelloAgainResponse, error) {
+	if req.GetName() == "" {
+		return nil, status.Error(codes.InvalidArgument, "Name is required")
+	}
+	return &pb.SayHelloAgainResponse{Message: "Hello again, " + req.GetName() + "!"}, nil
+}
+
 func main() {
 	lis, err := net.Listen("tcp", ":50051")
 	if err != nil {
